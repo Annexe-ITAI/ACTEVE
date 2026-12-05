@@ -1,6 +1,6 @@
 # ACTEVE — EVE Activity Network
 
-# Don't know who's active? Try ACTEVE.
+# Get together, get ACTEVE.
 
 Sitting at your computer, wanting to play EVE, but not sure if anyone is around to play with? Looking for people to roam with, mine alongside or simply hang out on comms?
 
