@@ -1,0 +1,23 @@
+{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "http://localhost:5248"
+    },
+    "https": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "EveSso__ClientId": "9cf28df4ec754810be9218b35dd755a3"},
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:7127;http://localhost:5248"
+    }
+  },
+  "$schema": "https://json.schemastore.org/launchsettings.json"
+}

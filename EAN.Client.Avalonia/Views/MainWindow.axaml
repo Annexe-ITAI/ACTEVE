@@ -1,0 +1,755 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="EAN.Client.Avalonia.Views.MainWindow" Title="ACTEVE — 0.1.0-beta.3" Width="1050" Height="750" MinWidth="1000" MinHeight="700" Background="#141919" Icon="avares://EAN.Client.Avalonia/Assets/AppIcon.ico">
+    <Border Padding="20,20,20,10" Background="#141919">
+        <Grid x:Name="ApplicationRoot">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid x:Name="ApplicationPages" Grid.Row="0">
+                <Grid x:Name="ConnectPanel" IsVisible="False">
+                    <StackPanel VerticalAlignment="Center" Spacing="16">
+                        <TextBlock Text="ACTEVE" FontSize="22" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Connect to your network" FontSize="18" Foreground="#18C568" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Enter the server address provided by your network administrator." Foreground="#A5A5A5" TextWrapping="Wrap" TextAlignment="Center"/>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="ACTEVE server address" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                            <TextBox x:Name="NetworkAddressBox" PlaceholderText="https://your-network-server.com"/>
+                        </StackPanel>
+                        <CheckBox x:Name="RememberSignInCheck" Content="Remember sign-in on this device" ToolTip.Tip="Uses your operating system secure credential store. Leave unchecked on shared devices."/>
+                        <Button x:Name="ConnectButton" Content="Sign in with EVE Online" Click="Connect_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <Button x:Name="CancelSignInButton" Content="Cancel sign-in" Click="CancelSignIn_Click" IsVisible="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <Button Content="Privacy notice" Click="PrivacyNotice_Click" HorizontalAlignment="Center" Background="Transparent" BorderThickness="0" Foreground="#18C568"/>
+                        <TextBlock x:Name="ConnectionMessage" Foreground="#A5A5A5" TextWrapping="Wrap" TextAlignment="Center" Text="Sign in to your network. You control your availability."/>
+                        <TextBlock Text="Only connect to a server you trust. Your corporation or alliance operates and controls its own network." FontSize="11" Foreground="#888888" TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0"/>
+
+                    </StackPanel>
+                </Grid>
+                <Grid x:Name="OverviewPanel" RowSpacing="14" Background="{StaticResource CyberBackground}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" ColumnSpacing="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="228"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" CornerRadius="5" BorderThickness="1" Background="{StaticResource CyberSidebar}" BorderBrush="{StaticResource CyberEdge}" Margin="0" Padding="12,12,12,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Spacing="8">
+                                    <Border Padding="0">
+                                        <StackPanel>
+                                            <TextBlock FontSize="28" FontWeight="Bold" VerticalAlignment="Center"><TextBlock.Inlines><Run Text="ACT" Foreground="#FFFFFF"/><Run Text="EVE" Foreground="#18C568"/></TextBlock.Inlines></TextBlock>
+                                            <TextBlock Text="EVE Activity Network" FontSize="11" Foreground="#A5A5A5"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Grid Margin="0,10,0,0" ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Width="120" Height="120" CornerRadius="8" Background="#292929">
+                                            <Image x:Name="PublicCharacterPortrait" Stretch="UniformToFill"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Top">
+                                            <Border Width="56" Height="56" CornerRadius="6" Background="#292929" ToolTip.Tip="Corporation logo">
+                                                <Image x:Name="PublicCorporationLogo" Width="56" Height="56" Stretch="Uniform"/>
+                                            </Border>
+                                            <Border Width="56" Height="56" CornerRadius="6" Background="#292929" ToolTip.Tip="Alliance logo">
+                                                <Image x:Name="PublicAllianceLogo" Width="56" Height="56" Stretch="Uniform"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel VerticalAlignment="Center" Spacing="3">
+                                        <TextBlock x:Name="PublicCharacterNameText" Text="Preview character" FontSize="18" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="PublicCorporationNameText" Text="Corporation preview" FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="CharacterStatusText" Text="Not connected" FontSize="12" Foreground="#A5A5A5"/>
+                                    </StackPanel>
+                                    <Border Padding="0,12,0,0">
+                                        <StackPanel Spacing="4" VerticalAlignment="Center">
+                                            <TextBlock x:Name="AllianceNameText" Text="Network preview" FontSize="12" FontWeight="SemiBold" Foreground="#DDDDDD" TextWrapping="Wrap"/>
+                                            <TextBlock x:Name="ServerConnectionText" Text="Offline · UI only" FontSize="11" Foreground="#A5A5A5"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Grid x:Name="TutorialPresenceArea" Margin="0,8,0,0" ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Available members" Foreground="#AAAAAA" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="VisiblePilotCount" Grid.Column="1" Text="—" FontSize="20" FontWeight="SemiBold" Foreground="#18C568" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <Border Padding="0,10">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="NETWORK PARTICIPATION" Classes="section" VerticalAlignment="Center" FontSize="11"/>
+                                            <Border x:Name="ParticipationBorder" BorderBrush="#606060" BorderThickness="1" CornerRadius="8" Padding="1">
+                                                <ComboBox x:Name="NetworkModeCombo" HorizontalAlignment="Stretch" SelectedIndex="4" IsEnabled="False">
+                                                    <ComboBoxItem Content="Enabled"/>
+                                                    <ComboBoxItem Content="Notifications Only"/>
+                                                    <ComboBoxItem Content="Disable for 1 hour"/>
+                                                    <ComboBoxItem Content="Disable for 6 hours"/>
+                                                    <ComboBoxItem Content="Disable until turned back on"/>
+                                                </ComboBox>
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel x:Name="TutorialNavigationArea" Grid.Row="1" Spacing="5" Margin="0,10,0,0">
+                                    <Border Height="1" Background="{StaticResource CyberDivider}" Margin="0,0,0,0"/>
+                                    <Button Click="Back_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0" Padding="10,7" CornerRadius="7" AutomationProperties.Name="Overview">
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <Viewbox Width="18" Height="18" VerticalAlignment="Center">
+                                                <Canvas Width="24" Height="24">
+                                                    <Path Data="M2,10 L12,2 22,10 M5,9 V22 H10 V15 H14 V22 H19 V9" Stroke="#DDDDDD" StrokeThickness="1.7"/>
+                                                </Canvas>
+                                            </Viewbox>
+                                            <TextBlock Text="Overview" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Click="OpenActivityFeed_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0" Padding="10,7" CornerRadius="7" AutomationProperties.Name="Activity Feed">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="18"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Viewbox Width="18" Height="18" VerticalAlignment="Center">
+                                                <Canvas Width="24" Height="24">
+                                                    <Path Data="M3,4 H21 V20 H3 Z M6,8 H18 M6,12 H18 M6,16 H14" Stroke="#DDDDDD" StrokeThickness="1.7"/>
+                                                </Canvas>
+                                            </Viewbox>
+                                            <TextBlock Grid.Column="1" Text="Network Feed" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" x:Name="FeedCountText" Text="0" Foreground="#18C568" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Button>
+                                    <Grid>
+                                        <Button x:Name="InvitationsButton" Click="OpenPersonalInvitations_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0" Padding="10,7" CornerRadius="7" AutomationProperties.Name="Invitations">
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="18"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Viewbox Width="18" Height="18" VerticalAlignment="Center">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Path Data="M2,5 H22 V19 H2 Z M2,5 L12,13 22,5" Stroke="#DDDDDD" StrokeThickness="1.7"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Grid.Column="1" Text="My Invitations" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" x:Name="PersonalCountText" Text="0" Foreground="#18C568" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Button>
+                                        <Ellipse x:Name="PendingInvitationsDot" Width="8" Height="8" Fill="#18C568" HorizontalAlignment="Right" VerticalAlignment="Top" IsVisible="False" IsHitTestVisible="False"/>
+                                    </Grid>
+                                    <Button x:Name="TutorialSettingsButton" Click="Settings_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0" Padding="10,7" CornerRadius="7" Margin="0,5,0,10" ToolTip.Tip="Settings" AutomationProperties.Name="Settings">
+                                        <StackPanel Orientation="Horizontal" Spacing="12">
+                                            <Viewbox Width="18" Height="18" VerticalAlignment="Center">
+                                                <Canvas Width="24" Height="24">
+                                                    <Path Data="M12,2 L15,5 19,5 19,9 22,12 19,15 19,19 15,19 12,22 9,19 5,19 5,15 2,12 5,9 5,5 9,5 Z M12,8 A4,4 0 1 1 12,16 A4,4 0 1 1 12,8" Stroke="#DDDDDD" StrokeThickness="1.7"/>
+                                                </Canvas>
+                                            </Viewbox>
+                                            <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Grid x:Name="OverviewContentPanel" Grid.Column="1" RowSpacing="12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid Grid.Row="0" ColumnSpacing="12" Margin="0,2,0,0">
+                                <StackPanel x:Name="TutorialInterestArea" Grid.Column="1" Spacing="14">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="1. SELECT YOUR INTERESTS" Classes="section" VerticalAlignment="Center" FontSize="22" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Column="1" Text="Choose what you want to do this session." Foreground="#AAAAAA" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="Choose what you want to do this session."/>
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" x:Name="InterestPvPCheck" Tag="PvP" Click="ActivityInterest_Click" Classes="card" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" BorderThickness="1" CornerRadius="8" Padding="10,13" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" AutomationProperties.Name="Toggle PvP session interest">
+                                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                                <Viewbox Width="17" Height="17" VerticalAlignment="Center" IsHitTestVisible="False">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Path Data="M 3,3 L 7,4 L 19,16 M 3,3 L 4,7 L 16,19 M 14,21 L 21,14 M 17.5,17.5 L 21,21 M 21,3 L 17,4 L 13,8 M 21,3 L 20,7 L 16,11 M 8,13 L 4,17 M 10,15 L 7,18 M 3,14 L 10,21 M 6.5,17.5 L 3,21" Stroke="#18C568" StrokeThickness="1.7"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="PvP" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="InterestPvPIndicator" Text="○" Foreground="#AAAAAA" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Grid.Column="1" x:Name="InterestMiningCheck" Tag="Mining" Click="ActivityInterest_Click" Classes="card" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" BorderThickness="1" CornerRadius="8" Padding="10,13" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" AutomationProperties.Name="Toggle Mining session interest">
+                                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                                <Viewbox Width="17" Height="17" VerticalAlignment="Center" IsHitTestVisible="False">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Path Data="M 6,4 L 18,4 L 22,10 L 12,21 L 2,10 Z M 2,10 L 22,10 M 6,4 L 9,10 L 12,21 L 15,10 L 18,4" Stroke="#18C568" StrokeThickness="1.7"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="Mining" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="InterestMiningIndicator" Text="○" Foreground="#AAAAAA" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Grid.Column="2" x:Name="InterestPvECheck" Tag="PvE" Click="ActivityInterest_Click" Classes="card" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" BorderThickness="1" CornerRadius="8" Padding="10,13" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" AutomationProperties.Name="Toggle PvE session interest">
+                                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                                <Viewbox Width="17" Height="17" VerticalAlignment="Center" IsHitTestVisible="False">
+                                                    <Canvas Width="24" Height="24">
+                                                        <Path Data="M 12,4 A 8,8 0 1 1 12,20 A 8,8 0 1 1 12,4 M 12,1 L 12,8 M 12,16 L 12,23 M 1,12 L 8,12 M 16,12 L 23,12" Stroke="#18C568" StrokeThickness="1.7"/>
+                                                    </Canvas>
+                                                </Viewbox>
+                                                <TextBlock Text="PvE" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="InterestPvEIndicator" Text="○" Foreground="#AAAAAA" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </Grid>
+                                    <TextBlock x:Name="InterestSyncMessage" FontSize="11" Foreground="#A5A5A5" TextWrapping="Wrap"/> 
+                                </StackPanel>
+                            </Grid>
+                            <Border Grid.Row="1" Height="1" VerticalAlignment="Center" Background="{StaticResource CyberDivider}"/>
+                            <Grid Grid.Row="2" ColumnSpacing="12">
+                                <StackPanel x:Name="TutorialActivityArea" Grid.Column="1" Spacing="14">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="2. CHOOSE YOUR ACTIVITY" Classes="section" VerticalAlignment="Center" FontSize="22" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Column="1" Text="Selecting an activity enables your participation and makes you visible to other members." Foreground="#AAAAAA" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" ToolTip.Tip="Selecting an activity enables your participation and makes you visible to other members."/>
+                                    </Grid>
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Spacing="5">
+                                            <Button x:Name="PvPOpportunityCard" IsEnabled="False" ToolTip.Tip="Select or clear PvP activity focus" Tag="PvP" Click="OpportunityFocus_Click" Background="{StaticResource CyberSurface}" BorderThickness="1" Padding="10,8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" BorderBrush="{StaticResource CyberEdge}" CornerRadius="10" MinHeight="174" VerticalContentAlignment="Center" Classes="card">
+                                                <StackPanel Spacing="3">
+                                                    <Viewbox Width="20" Height="20" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Path Data="M 3,3 L 7,4 L 19,16 M 3,3 L 4,7 L 16,19 M 14,21 L 21,14 M 17.5,17.5 L 21,21 M 21,3 L 17,4 L 13,8 M 21,3 L 20,7 L 16,11 M 8,13 L 4,17 M 10,15 L 7,18 M 3,14 L 10,21 M 6.5,17.5 L 3,21" Stroke="#18C568" StrokeThickness="1.7"/>
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                    <TextBlock Text="PvP" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="PvPFocusLabel" Text="Interested members" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="PvPOpportunityTotal" Text="—" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Available" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button x:Name="PvPInvitationFeedButton" Tag="PvP" Click="OpenActivityInvitationFeed_Click" Content="— active invitations  ›" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" BorderThickness="1" CornerRadius="6" ToolTip.Tip="Open the filtered Activity Feed" Classes="feed"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="5">
+                                            <Button x:Name="MiningOpportunityCard" IsEnabled="False" ToolTip.Tip="Select or clear Mining activity focus" Tag="Mining" Click="OpportunityFocus_Click" Background="{StaticResource CyberSurface}" BorderThickness="1" Padding="10,8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" BorderBrush="{StaticResource CyberEdge}" CornerRadius="10" MinHeight="174" VerticalContentAlignment="Center" Classes="card">
+                                                <StackPanel Spacing="3">
+                                                    <Viewbox Width="20" Height="20" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Path Data="M 6,4 L 18,4 L 22,10 L 12,21 L 2,10 Z M 2,10 L 22,10 M 6,4 L 9,10 L 12,21 L 15,10 L 18,4" Stroke="#18C568" StrokeThickness="1.7"/>
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                    <TextBlock Text="Mining" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="MiningFocusLabel" Text="Interested members" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="MiningOpportunityTotal" Text="—" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Available" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button x:Name="MiningInvitationFeedButton" Tag="Mining" Click="OpenActivityInvitationFeed_Click" Content="— active invitations  ›" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" BorderThickness="1" CornerRadius="6" ToolTip.Tip="Open the filtered Activity Feed" Classes="feed"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Spacing="5">
+                                            <Button x:Name="PvEOpportunityCard" IsEnabled="False" ToolTip.Tip="Select or clear PvE activity focus" Tag="PvE" Click="OpportunityFocus_Click" Background="{StaticResource CyberSurface}" BorderThickness="1" Padding="10,8" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" BorderBrush="{StaticResource CyberEdge}" CornerRadius="10" MinHeight="174" VerticalContentAlignment="Center" Classes="card">
+                                                <StackPanel Spacing="3">
+                                                    <Viewbox Width="20" Height="20" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Path Data="M 12,4 A 8,8 0 1 1 12,20 A 8,8 0 1 1 12,4 M 12,1 L 12,8 M 12,16 L 12,23 M 1,12 L 8,12 M 16,12 L 23,12" Stroke="#18C568" StrokeThickness="1.7"/>
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                    <TextBlock Text="PvE" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="PvEFocusLabel" Text="Interested members" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="PvEOpportunityTotal" Text="—" FontSize="30" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="Available" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Button>
+                                            <Button x:Name="PvEInvitationFeedButton" Tag="PvE" Click="OpenActivityInvitationFeed_Click" Content="— active invitations  ›" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,6" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" BorderThickness="1" CornerRadius="6" ToolTip.Tip="Open the filtered Activity Feed" Classes="feed"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Border x:Name="SharedOpportunityPanel" IsVisible="True" Background="{StaticResource CyberSurface}" CornerRadius="8" Padding="14,10">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="3">
+                                                <TextBlock Text="Shared Interests" FontWeight="SemiBold"/>
+                                                <TextBlock x:Name="SharedOpportunityLabel" Text="Members with multiple interests" Foreground="#AAAAAA" FontSize="12"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                                <TextBlock x:Name="SharedOpportunityCount" Text="—" FontSize="23" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                                                <TextBlock x:Name="SharedOpportunityPresence" Text="" Foreground="#AAAAAA" FontSize="11"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                            <Border Grid.Row="3" Height="1" VerticalAlignment="Center" Background="{StaticResource CyberDivider}"/>
+                            <StackPanel Grid.Row="4" Spacing="12" Margin="0">
+                                <Grid ColumnSpacing="12" Margin="0,5,0,0">
+                                    <StackPanel x:Name="TutorialMembersArea" Grid.Column="1" Spacing="14">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="3. VIEW MEMBERS" Classes="section" VerticalAlignment="Center" FontSize="22" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Column="1" Text="Choose an activity, then find members." Foreground="#AAAAAA" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="Choose an activity, then find members."/>
+                                        </Grid>
+                                        <Grid ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Button x:Name="ViewOpportunityMembersButton" Grid.Column="1" Content="VIEW MEMBERS   ›" Click="ViewOpportunityMembers_Click" IsEnabled="False" ToolTip.Tip="Choose a primary activity in Step 2 first" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" BorderThickness="1" CornerRadius="8" MinWidth="280" MinHeight="56" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Padding="24,12" FontSize="16" FontWeight="SemiBold" Classes="card"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+                <Grid x:Name="PilotListPanel" IsVisible="False" Background="{StaticResource CyberBackground}" Margin="248,0,0,0" RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" MinHeight="44" ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="← Back" Click="Back_Click" Background="Transparent" BorderThickness="0" CornerRadius="7" Padding="10,6" Height="36" VerticalAlignment="Top" ToolTip.Tip="Back to Overview"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="Interested Members" Foreground="White" FontSize="28" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                <TextBlock Text="Activity Focus:" Foreground="#DDDDDD" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <ContentControl x:Name="MemberFocusIcon" IsVisible="False" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="MemberFocusText" Text="Choose an activity" Foreground="#18C568" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="MemberFocusDescription" Text="Include additional activity interests without changing your primary activity." Foreground="#A5A5A5" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="1" ColumnSpacing="8" Margin="0,4,0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Button x:Name="PvPTab" Content="PvP —" AutomationProperties.Name="Include PvP members" Tag="PvP" Click="Activity_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,10" CornerRadius="8" BorderThickness="1" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" Classes="card"/>
+
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <Button x:Name="MiningTab" Content="Mining —" AutomationProperties.Name="Include Mining members" Tag="Mining" Click="Activity_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,10" CornerRadius="8" BorderThickness="1" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" Classes="card"/>
+
+                        </Grid>
+                        <Grid Grid.Column="2">
+                            <Button x:Name="PvETab" Content="PvE —" AutomationProperties.Name="Include PvE members" Tag="PvE" Click="Activity_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="12,10" CornerRadius="8" BorderThickness="1" Background="{StaticResource CyberSurface}" BorderBrush="{StaticResource CyberEdge}" Classes="card"/>
+
+                        </Grid>
+                    </Grid>
+                    <Grid Grid.Row="2" ColumnSpacing="8" Margin="0,4,0,0" MinHeight="42">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8" VerticalAlignment="Center">
+                            <TextBlock x:Name="SelectedActivityTitle" Text="PvP" Foreground="White" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="/" Foreground="#777777" FontSize="13" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" x:Name="ListCountText" Foreground="White" FontSize="14" VerticalAlignment="Center" TextWrapping="Wrap">
+                                <TextBlock.Inlines>
+                                    <Run Text="Waiting for server..."/>
+                                </TextBlock.Inlines>
+                            </TextBlock>
+                        </Grid>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <TextBlock Text="SORT BY" Foreground="#A5A5A5" FontSize="11" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="SortCombo" Width="112" Height="34" SelectedIndex="0">
+                                <ComboBoxItem Content="Name"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                    <ScrollViewer Grid.Row="3" Margin="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="PilotRows" Spacing="9" Margin="0,0,0,6">
+                            <TextBlock Text="Waiting for live network data…" x:Name="MemberPreviewMessage" Foreground="#A5A5A5" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Button Grid.Row="4" x:Name="MembersInviteButton" Content="+ Invite" Click="MembersInvite_Click" HorizontalAlignment="Right" MinWidth="180" Padding="18,10" CornerRadius="8" Background="#23382B" BorderBrush="#18C568" BorderThickness="1" Classes="card"/>
+                </Grid>
+                <Grid x:Name="InvitationBrowserPanel" IsVisible="False" Background="{StaticResource CyberBackground}" Margin="248,0,0,0" RowSpacing="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button Content="← Back" Click="Back_Click" Background="Transparent" BorderThickness="0" CornerRadius="7" Padding="10,6" Height="36" VerticalAlignment="Top" ToolTip.Tip="Back to Overview"/>
+                        <TextBlock x:Name="InvitationBrowserTitle" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="White" Text="Network Feed"/>
+                    </StackPanel>
+                    <StackPanel x:Name="InvitationBrowserTabs" Grid.Row="1" Orientation="Horizontal" Spacing="8"/>
+                    <TextBlock x:Name="InvitationBrowserMessage" Grid.Row="2" Foreground="#A5A5A5" TextWrapping="Wrap" Text="No live invitations — offline preview."/>
+                    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="InvitationBrowserRows" Spacing="9" Margin="0,0,0,6">
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+                <Grid x:Name="SettingsPanel" IsVisible="False" RowSpacing="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Spacing="12" Grid.Row="0" MinHeight="40" VerticalAlignment="Center">
+                        <Button Content="← Back" Click="SettingsBack_Click" Background="Transparent" BorderThickness="0" CornerRadius="5"/>
+                        <TextBlock Text="Settings" FontSize="17" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" Padding="85,0"/>
+                    </StackPanel>
+                    <Grid ColumnSpacing="20" Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="228"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="8" Grid.Column="0">
+                            <Grid ColumnSpacing="0" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="SettingsAvailabilityIndicator" Width="2" Height="24" CornerRadius="2" Background="#18C568" HorizontalAlignment="Left" IsVisible="False"/>
+                                <Button x:Name="SettingsAvailabilityButton" Grid.Column="1" Content="Availability" Tag="Availability" Click="SettingsSection_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14,11" CornerRadius="7" Classes="settingsNav"/>
+                            </Grid>
+                            <Grid ColumnSpacing="0" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="SettingsCharactersIndicator" Width="2" Height="24" CornerRadius="2" Background="#18C568" HorizontalAlignment="Left" IsVisible="False"/>
+                                <Button x:Name="SettingsCharactersButton" Grid.Column="1" Content="Profile" Tag="Characters" Click="SettingsSection_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14,11" CornerRadius="7" Classes="settingsNav"/>
+                            </Grid>
+                            <Grid ColumnSpacing="0" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="SettingsNotificationsIndicator" Width="2" Height="24" CornerRadius="2" Background="#18C568" HorizontalAlignment="Left" IsVisible="False"/>
+                                <Button x:Name="SettingsNotificationsButton" Grid.Column="1" Content="Notifications" Tag="Notifications" Click="SettingsSection_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14,11" CornerRadius="7" Classes="settingsNav"/>
+                            </Grid>
+                            <Grid ColumnSpacing="0" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="SettingsWindowsIndicator" Width="2" Height="24" CornerRadius="2" Background="#18C568" HorizontalAlignment="Left" IsVisible="False"/>
+                                <Button x:Name="SettingsWindowsButton" Grid.Column="1" Content="Desktop" Tag="Windows" Click="SettingsSection_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14,11" CornerRadius="7" Classes="settingsNav"/>
+                            </Grid>
+                            <Grid ColumnSpacing="0" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="SettingsNetworkIndicator" Width="2" Height="24" CornerRadius="2" Background="#18C568" HorizontalAlignment="Left" IsVisible="False"/>
+                                <Button x:Name="SettingsNetworkButton" Grid.Column="1" Content="Network" Tag="Network" Click="SettingsSection_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14,11" CornerRadius="7" Classes="settingsNav"/>
+                            </Grid>
+                            <Grid ColumnSpacing="0" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="1" Content="Tutorial" Click="Tutorial_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14,11" CornerRadius="7" Classes="settingsNav"/>
+                            </Grid>
+                            <Grid ColumnSpacing="0" Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="SettingsAboutIndicator" Width="2" Height="24" CornerRadius="2" Background="#18C568" HorizontalAlignment="Left" IsVisible="False"/>
+                                <Button x:Name="SettingsAboutButton" Grid.Column="1" Content="About" Tag="About" Click="SettingsSection_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="14,11" CornerRadius="7" Classes="settingsNav"/>
+                            </Grid>
+                        </StackPanel>
+                        <Grid Grid.Column="1" Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <ScrollViewer x:Name="SettingsCharactersPanel" Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <Border Padding="0,0,6,6">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="Profile" FontSize="24" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Your EVE character represents you on this network. Your activity interests are managed on the Overview." FontSize="13" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                        <Border Background="{StaticResource CyberSurface}" CornerRadius="6" Padding="10">
+                                            <Grid ColumnDefinitions="56,*,Auto" ColumnSpacing="10">
+                                                <Image x:Name="MainCharacterPortrait" Width="56" Height="56" Stretch="UniformToFill"/>
+                                                <TextBlock Grid.Column="1" x:Name="MainCharacterNameText" Text="Not signed in" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                <Button x:Name="LogOutButton" Grid.Column="2" Click="LogOut_Click" Background="Transparent" BorderThickness="0" Padding="6" VerticalAlignment="Center" IsEnabled="False" ToolTip.Tip="Remove ACTEVE profile" AutomationProperties.Name="Remove ACTEVE profile">
+                                                    <Path Data="M 3,6 L 21,6 M 9,6 L 9,3 L 15,3 L 15,6 M 5,6 L 6,21 L 18,21 L 19,6 M 10,10 L 10,17 M 14,10 L 14,17" Stroke="#E35D5D" StrokeThickness="1.7" Stretch="Uniform" Width="20" Height="20"/>
+                                                </Button>
+                                            </Grid>
+                                        </Border>
+                                        <TextBlock x:Name="ProfileMessage" FontSize="11" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                        <Border Height="1" Background="#444444" Margin="0,16,0,8"/>
+                                        <TextBlock Text="Account" FontSize="16" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Log out of ACTEVE on this PC without removing your network profile." FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                        <Button Content="Log Out" Click="LocalSignOut_Click" HorizontalAlignment="Left" ToolTip.Tip="Sign out without removing your profile"/>
+                                        <TextBlock Text="Removing your profile also releases any legacy linked characters on this network. Your EVE character is unaffected." FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </ScrollViewer>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="SettingsAvailabilityPanel" Grid.Row="0" IsVisible="False">
+                                <StackPanel Spacing="8" Margin="0">
+                                    <TextBlock Text="Availability" FontSize="24" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="You choose when to share your availability. ACTEVE does not detect EVE clients or running applications." FontSize="13" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Automatic availability" FontSize="16" FontWeight="SemiBold" Foreground="#DDDDDD" Margin="0,12,0,0"/>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Use local idle detection" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                        <ToggleSwitch x:Name="IdleExpiryToggle" IsChecked="False" IsEnabled="False"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="IdleSupportText" Text="Checking desktop idle detection support…" FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Off by default. When enabled, only local input inactivity is checked. No application names, input content or idle durations are sent to the server." FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="140"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Switch to Notifications Only after inactivity of" FontSize="13" Foreground="#DDDDDD" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="IdleThresholdCombo" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="2">
+                                            <ComboBoxItem Content="5 minutes"/>
+                                            <ComboBoxItem Content="10 minutes"/>
+                                            <ComboBoxItem Content="15 minutes"/>
+                                            <ComboBoxItem Content="30 minutes"/>
+                                            <ComboBoxItem Content="1 hour"/>
+                                        </ComboBox>
+                                    </Grid>
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="140"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Switch to Unavailable after total inactivity of" FontSize="13" Foreground="#DDDDDD" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="AvailabilityCombo" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="1">
+                                            <ComboBoxItem Content="30 minutes"/>
+                                            <ComboBoxItem Content="1 hour"/>
+                                            <ComboBoxItem Content="2 hours"/>
+                                            <ComboBoxItem Content="4 hours"/>
+                                            <ComboBoxItem Content="Never"/>
+                                        </ComboBox>
+                                    </Grid>
+                                    <TextBlock Text="When idle detection is enabled, returning to your PC restores Available automatically while participation is Enabled. Manual Notifications Only and Disabled always take priority." FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Availability expiry (idle detection off)" FontSize="16" FontWeight="SemiBold" Foreground="#DDDDDD" Margin="0,12,0,0"/>
+                                    <Grid ColumnSpacing="10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="140"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Switch to Notifications Only after" FontSize="13" Foreground="#DDDDDD" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="ManualAvailabilityCombo" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="1">
+                                            <ComboBoxItem Content="30 minutes"/>
+                                            <ComboBoxItem Content="1 hour"/>
+                                            <ComboBoxItem Content="2 hours"/>
+                                            <ComboBoxItem Content="4 hours"/>
+                                            <ComboBoxItem Content="Never"/>
+                                        </ComboBox>
+                                    </Grid>
+                                    <TextBlock Text="With idle detection off, this timer starts when participation is Enabled in the signed-in app. At expiry, select Enabled again to become Available. No desktop activity is checked. Select Save Availability to apply changes." FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="SettingsNetworkPanel" Grid.Row="0" IsVisible="False">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Network" FontSize="24" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="You are connected to an independently hosted ACTEVE network." Foreground="#A5A5A5" TextWrapping="Wrap" FontSize="13"/>
+                                    <Border Background="{StaticResource CyberSurface}" CornerRadius="8" Padding="16" Margin="0,10,0,8">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="CURRENT NETWORK" FontSize="11" Foreground="#A5A5A5"/>
+                                            <TextBlock x:Name="SettingsNetworkAllianceText" Text="Not connected" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="SettingsNetworkStatusText" Text="Disconnected" FontSize="12" Foreground="#18C568"/>
+                                            <TextBlock Text="SERVER ADDRESS" Margin="0,12,0,0" FontSize="11" Foreground="#A5A5A5"/>
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock x:Name="SettingsNetworkServerText" Text="Not configured" FontSize="12" TextWrapping="Wrap" Foreground="#DDDDDD" VerticalAlignment="Center" IsVisible="False"/>
+                                                <TextBlock x:Name="NetworkAddressMaskedText" Text="••••••••••••••••••••••••" FontSize="12" Foreground="#DDDDDD" VerticalAlignment="Center"/>
+                                                <Button x:Name="NetworkAddressRevealButton" Grid.Column="1" Background="Transparent" BorderThickness="0" Padding="8" Click="NetworkAddressReveal_Click" ToolTip.Tip="Show server address">
+                                                    <Viewbox Width="16" Height="16" VerticalAlignment="Center" x:Name="NetworkAddressRevealIcon">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Path Data="M2,12 Q12,0 22,12 Q12,24 2,12 Z M12,8 A4,4 0 1 1 12,16 A4,4 0 1 1 12,8" Stroke="#A5A5A5" StrokeThickness="1.7"/>
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                </Button>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                    <Button Content="Change Network" Click="ChangeNetwork_Click" HorizontalAlignment="Left"/>
+                                    <TextBlock Text="Changing networks disconnects this session and takes you back to sign-in." FontSize="11" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="SettingsWindowsPanel" Grid.Row="0" IsVisible="False">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Desktop" FontSize="24" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="Choose how ACTEVE starts and behaves on your desktop." FontSize="13" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                    <Border Padding="16" Background="{StaticResource CyberSurface}">
+                                        <StackPanel Spacing="14">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="Start on desktop login" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <ToggleSwitch x:Name="WindowsStartLoginToggle" IsEnabled="False"/>
+                                            </StackPanel>
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="Start minimised to system tray on desktop login" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <ToggleSwitch x:Name="WindowsStartMinimizedToggle" IsEnabled="False"/>
+                                            </StackPanel>
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="Close to system tray" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <ToggleSwitch x:Name="WindowsCloseToTrayToggle" IsEnabled="False"/>
+                                            </StackPanel>
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="Show availability popup on startup" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <ToggleSwitch x:Name="StartupPromptToggle"/>
+                                            </StackPanel>
+                                            <StackPanel HorizontalAlignment="Stretch" Spacing="4">
+                                                <TextBlock Text="Default startup participation" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <ComboBox x:Name="StartupModeCombo">
+                                                    <ComboBoxItem Content="Enabled"/>
+                                                    <ComboBoxItem Content="Notifications Only"/>
+                                                    <ComboBoxItem Content="Disabled"/>
+                                                </ComboBox>
+                                            </StackPanel>
+                                            <TextBlock Text="Used when the startup popup is off. Existing disable restrictions take priority. Dismissing the prompt keeps your availability hidden. You can choose Enabled at any time." FontSize="11" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <TextBlock x:Name="DesktopTrayStatus" Text="Checking system tray support…" FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="WindowsSettingsMessage" FontSize="12" Foreground="#F0B75A" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <ScrollViewer x:Name="SettingsNotificationsPanel" Grid.Row="0" IsVisible="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <Border Padding="0,0,8,12">
+                                    <StackPanel Spacing="12">
+                                        <TextBlock Text="Notifications" FontSize="24" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Notify me when enough other Available members are interested in an activity. Notifications Only mode can receive these alerts too." Foreground="#A5A5A5" TextWrapping="Wrap"/>
+                                        <Grid ColumnSpacing="12" Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="120"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="3">
+                                                <CheckBox x:Name="NotifyPvPCheck" Content="Notify me about PvP"/>
+                                                <TextBlock Text="Notify when this many other interested members are available." Foreground="#A5A5A5" FontSize="12" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Other members" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <NumericUpDown x:Name="NotifyPvPThreshold" Minimum="1" Maximum="10000" Value="1" FormatString="0" Increment="1"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid ColumnSpacing="12" Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="120"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="3">
+                                                <CheckBox x:Name="NotifyMiningCheck" Content="Notify me about Mining"/>
+                                                <TextBlock Text="Notify when this many other interested members are available." Foreground="#A5A5A5" FontSize="12" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Other members" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <NumericUpDown x:Name="NotifyMiningThreshold" Minimum="1" Maximum="10000" Value="1" FormatString="0" Increment="1"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid ColumnSpacing="12" Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="120"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="3">
+                                                <CheckBox x:Name="NotifyPvECheck" Content="Notify me about PvE"/>
+                                                <TextBlock Text="Notify when this many other interested members are available." Foreground="#A5A5A5" FontSize="12" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="4">
+                                                <TextBlock Text="Other members" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                                <NumericUpDown x:Name="NotifyPvEThreshold" Minimum="1" Maximum="10000" Value="1" FormatString="0" Increment="1"/>
+                                            </StackPanel>
+                                        </Grid>
+                                        <CheckBox x:Name="OpportunityIncludeOtherCheck" Content="Include other activities in notifications"/>
+                                        <StackPanel Margin="0,8,0,0" HorizontalAlignment="Stretch" Spacing="4">
+                                            <TextBlock Text="Notification cooldown (per activity)" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                            <ComboBox x:Name="OpportunityCooldownCombo">
+                                                <ComboBoxItem Content="1 minute"/>
+                                                <ComboBoxItem Content="5 minutes"/>
+                                                <ComboBoxItem Content="10 minutes"/>
+                                                <ComboBoxItem Content="15 minutes"/>
+                                                <ComboBoxItem Content="30 minutes"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                        <TextBlock Text="Alerts are sent once per threshold crossing, subject to the selected cooldown. If the threshold is reached during cooldown and remains reached, the alert can appear when cooldown ends. Settings are saved on this device." Foreground="#A5A5A5" FontSize="12" TextWrapping="Wrap"/>
+                                        <CheckBox x:Name="NotificationSoundCheck" Content="Enable notification sounds"/>
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Text="Notification volume" FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap"/>
+                                            <Slider x:Name="NotificationVolumeSlider" Minimum="0" Maximum="100" Value="50"/>
+                                            <TextBlock Text="Adjust the volume to preview the notification sound." Foreground="#A5A5A5" FontSize="12" TextWrapping="Wrap"/>
+                                            <TextBlock x:Name="NotificationSettingsMessage" Foreground="#A5A5A5" FontSize="12" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </ScrollViewer>
+                            <ScrollViewer x:Name="SettingsAboutPanel" Grid.Row="0" VerticalScrollBarVisibility="Auto" IsVisible="False">
+                                <StackPanel Spacing="16" Margin="0,0,12,0">
+                                    <TextBlock Text="About" FontSize="24" FontWeight="SemiBold"/>
+                                    <TextBlock Text="ACTEVE – EVE Activity Network" FontSize="18" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap"/>
+                                    <TextBlock FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap" LineHeight="22" Text="ACTEVE is designed to bring EVE Online players together by making it easier to discover, connect and participate in activities with fellow corporation or alliance members."/>
+                                    <TextBlock FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap" LineHeight="22" Text="Too often, players remain offline simply because they are unaware of who else is available or interested in playing. ACTEVE bridges this gap by providing real-time member availability, session interests, activity opportunities and personalised notifications."/>
+                                    <TextBlock FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap" LineHeight="22" Text="Whether you're looking for a small PvP roam, a mining operation, a PvE fleet or simply some company, ACTEVE helps you discover opportunities and connect with others without relying on scheduled fleets or traditional fleet pings."/>
+                                    <TextBlock FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap" LineHeight="22" Text="ACTEVE encourages an inclusive and active community where every member has the opportunity to organise activities, meet new people and enjoy EVE together."/>
+                                    <TextBlock FontSize="12" Foreground="#CCCCCC" TextWrapping="Wrap" LineHeight="22" Text="Player privacy and personal choice are central to its design. Members control their network participation, activity interests and notification preferences."/>
+                                    <Button Content="Privacy notice" Click="PrivacyNotice_Click" HorizontalAlignment="Left"/>
+                                    <TextBlock Text="Discover. Connect. Play." FontSize="18" FontWeight="SemiBold" Foreground="#18C568"/>
+                                    <TextBlock FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap" LineHeight="18">
+                                        <TextBlock.Inlines>
+                                            <Run Text="Developed by "/>
+                                            <Run Text="Annexe" Foreground="#18C568"/>
+                                            <Run Text=" for the EVE Online community. Feedback, suggestions and ISK donations are always welcome."/>
+                                        </TextBlock.Inlines>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Foreground="#A5A5A5" TextWrapping="Wrap">
+                                        <TextBlock.Inlines>
+                                            <Run Text="All EVE-related materials are the property of "/>
+                                            <Run Foreground="#18C568" Text="Fenris Creations"/>
+                                            <Run Text="."/>
+                                        </TextBlock.Inlines>
+                                    </TextBlock>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <StackPanel Spacing="10" x:Name="SettingsSaveFooter" Grid.Row="1" IsVisible="False" Margin="0,10,0,0">
+                                <TextBlock x:Name="PreferenceMessage" Text="" FontSize="12" Foreground="#F0B75A" TextWrapping="Wrap"/>
+                                <Button x:Name="SavePreferencesButton" Content="Save Availability" Click="SavePreferences_Click" HorizontalAlignment="Stretch" Padding="12"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+            <TextBlock x:Name="AppVersionText" Grid.Row="1" Text="ACTEVE · 0.1.0-beta.3" FontSize="10" Foreground="#888888" HorizontalAlignment="Right" Margin="0,20,0,0"/>
+        </Grid>
+    </Border>
+</Window>

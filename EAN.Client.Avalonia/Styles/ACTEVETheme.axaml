@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <SolidColorBrush x:Key="CyberBackground" Color="#141919"/>
+        <SolidColorBrush x:Key="CyberEdge" Color="#394847"/>
+        <SolidColorBrush x:Key="CyberDivider" Color="#344240"/>
+        <SolidColorBrush x:Key="CyberAccent" Color="#18C568"/>
+        <LinearGradientBrush x:Key="CyberSidebar" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#202827" Offset="0"/>
+            <GradientStop Color="#171E1E" Offset="0.55"/>
+            <GradientStop Color="#111717" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="CyberSurface" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#222B2A" Offset="0"/>
+            <GradientStop Color="#191F1F" Offset="1"/>
+        </LinearGradientBrush>
+        <ControlTheme x:Key="ACTEVECardTheme" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource CyberSurface}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CyberEdge}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="CardBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#CardBorder">
+                <Setter Property="Background" Value="#303C3B"/>
+                <Setter Property="BorderBrush" Value="#536665"/>
+            </Style>
+            <Style Selector="^:pressed /template/ Border#CardBorder">
+                <Setter Property="Background" Value="#3A4846"/>
+            </Style>
+            <Style Selector="^.selected /template/ Border#CardBorder">
+                <Setter Property="Background" Value="#203B2D"/>
+                <Setter Property="BorderBrush" Value="#18C568"/>
+            </Style>
+            <Style Selector="^.selected:pointerover /template/ Border#CardBorder">
+                <Setter Property="Background" Value="#294A37"/>
+            </Style>
+            <Style Selector="^.selected:pressed /template/ Border#CardBorder">
+                <Setter Property="Background" Value="#325942"/>
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#CardBorder">
+                <Setter Property="BorderBrush" Value="#A4E8C1"/>
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.5"/>
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+    <Style Selector="TextBlock.section">
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="#E5EDEC"/>
+    </Style>
+    <Style Selector="Button">
+        <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.card">
+        <Setter Property="Theme" Value="{StaticResource ACTEVECardTheme}"/>
+    </Style>
+    <Style Selector="Button.feed">
+        <Setter Property="Theme" Value="{StaticResource ACTEVECardTheme}"/>
+    </Style>
+    <Style Selector="Button.settingsNav">
+        <Setter Property="Theme" Value="{StaticResource ACTEVECardTheme}"/>
+        <Setter Property="Background" Value="#222B2A"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+</Styles>

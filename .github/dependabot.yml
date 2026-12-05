@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /EAN.Client.Avalonia
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directory: /EAN.Server
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directory: /EAN.ServerManager
+    schedule:
+      interval: weekly

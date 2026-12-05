@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="EAN.Client.Avalonia/EAN.Client.Avalonia.csproj" />
+  <Project Path="EAN.Server/EAN.Server.csproj" />
+  <Project Path="EAN.ServerManager/EAN.ServerManager.csproj">
+    <Platform Project="x64" />
+  </Project>
+</Solution>

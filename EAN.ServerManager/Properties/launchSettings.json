@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "EAN.ServerManager (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "EAN.ServerManager (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

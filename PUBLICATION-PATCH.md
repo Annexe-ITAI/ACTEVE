@@ -1,0 +1,5 @@
+# Applying S8.9.3.C
+
+Apply this ZIP to a separate publication copy of the solution. It contains only new/modified files. Remove EAN.Server/ean.db manually from that copy (preserve original). The patch sanitises appsettings.Development.json; it remains ignored. Commit the example instead. Set your actual development network through local environment variables or ignored settings.
+
+The in-app notice in the existing binaries still says accepted identities are restricted to Available viewers; the actual current feed omits all recipient identities. Public PRIVACY.md corrects the description. Update the embedded notice and version, then rebuild if releasing revised binaries; this patch intentionally leaves application code unchanged. Arch metadata and copying are updated for future package builds; existing packages are unchanged. Full licence/notice collection, rights checks and package verification remain publication gates. Do not publish this patch alone as corresponding source; publish the complete reviewed source tree matching the release.
