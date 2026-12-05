@@ -1,6 +1,18 @@
 # ACTEVE — EVE Activity Network
 
-ACTEVE is a voluntary social activity network for EVE Online corporation and alliance members. Find people interested in PvP, mining and PvE, organise spontaneous activities and receive relevant invitations even when not playing. It is not a fleet ping or player monitoring system.
+# Don't know who's active? Try ACTEVE.
+
+Sitting at your computer, wanting to play EVE, but not sure if anyone is around to play with? Looking for people to roam with, mine alongside or simply hang out on comms?
+
+ACTEVE is an open-source social activity network designed to bring EVE Online corporation and alliance members together, both in and out of the game.
+
+Discover members who share your interests in PvP, mining and PvE, organise spontaneous activities, reconnect with fellow capsuleers and receive relevant invitations and automated notifications, even when you're not playing EVE Online.
+
+ACTEVE isn't another fleet ping system. It's about bringing people together, encouraging spontaneous adventures and giving members more reasons to log in and undock.
+
+Built around privacy, trust and voluntary participation, ACTEVE gives members control over their availability, interests and visibility within their network. Corporations and alliances can independently host and manage their own networks, with open-source software available for Windows and Linux.
+
+**More connections. More opportunities. More reasons to undock.**
 
 ## Features
 
@@ -27,6 +39,6 @@ Beta.3 is experimental, especially on Linux. See [release review](RELEASE_REVIEW
 
 ## Licence and contact
 
-Copyright (C) 2026 ACTEVE Project. Project-owned source is licensed under [GNU AGPL-3.0-only](LICENSE); third-party components retain their own terms. Contact Annexe in EVE Online for project enquiries. Use the private reporting route in SECURITY.md for vulnerabilities.
+Copyright (C) 2026 ACTEVE. Project-owned source is licensed under [GNU AGPL-3.0-only](LICENSE); third-party components retain their own terms. Contact Annexe in EVE Online for project enquiries. Use the private reporting route in SECURITY.md for vulnerabilities.
 
-ACTEVE is an independent community project, not affiliated with or endorsed by CCP Games. EVE Online and associated marks, imagery and game data remain subject to their respective owners' rights and applicable CCP terms.
+ACTEVE is an independent community project, not affiliated with or endorsed by Fenris Creations. EVE Online and associated marks, imagery and game data remain subject to their respective owners' rights and applicable FC terms.
