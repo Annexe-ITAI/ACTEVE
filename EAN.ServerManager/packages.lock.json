@@ -10,9 +10,9 @@
       },
       "Microsoft.Windows.SDK.BuildTools.WinApp": {
         "type": "Direct",
-        "requested": "[0.8.0, )",
-        "resolved": "0.8.0",
-        "contentHash": "Dc5mlJAypeWELkicp2CJronPZ3TGEDEGaUJZUzSr/cbqojkQ4ws5a2+Gpq9FOl5jjYVtg2QI8Bee2knULqvU1Q=="
+        "requested": "[0.9.0, )",
+        "resolved": "0.9.0",
+        "contentHash": "ZrBBWI5nPGWRtX/iLuA0k+BCRA/BNLY5Z9JcrnNx10pGRgYELs1Qwk3fGRc37fVTYRHHjGlQlprZU9gNYqvhwg=="
       },
       "Microsoft.WindowsAppSDK": {
         "type": "Direct",
